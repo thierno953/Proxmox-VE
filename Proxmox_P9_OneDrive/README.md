@@ -1,56 +1,109 @@
 # Proxmox VE – P9 · Monter OneDrive avec rclone
 
-Monte OneDrive en lecture seule pour consulter les fichiers depuis le nœud. Pour les sauvegardes, lance VZDump sur un stockage Proxmox, puis copie l’archive terminée vers OneDrive.
+Tu vas connecter OneDrive, afficher ses fichiers dans Proxmox et copier une sauvegarde de VM. Suis les étapes dans l’ordre et colle chaque bloc dans le terminal indiqué.
 
-## 1. Connecter OneDrive
+## 1. Installer rclone sur Proxmox
 
-Dans le **Shell** du nœud Proxmox, en root.
+Dans l’interface web, sélectionne **ton nœud Proxmox → Shell**. La session s’ouvre en root.
 
 ```bash
-apt update
-apt install rclone fuse3
+apt update && apt install -y rclone fuse3
+```
+
+Puis lance l’assistant.
+
+```bash
 rclone config
 ```
 
-1. Tape **n**, nomme la connexion `onedrive`, puis choisis **Microsoft OneDrive**. Saisis `onedrive` comme type si l’assistant l’accepte. Les numéros du menu peuvent varier.
-2. Laisse **Client ID** et **Client Secret** vides pour utiliser la configuration par défaut, puis réponds **n** à la configuration avancée. Pour l’authentification par navigateur, réponds **n** si le nœud n’a pas de navigateur.
-3. Sur ton PC équipé de rclone, exécute **la commande exacte affichée sur le nœud**, qui commence par `rclone authorize "onedrive"`. Connecte-toi à Microsoft dans le navigateur. Colle le jeton obtenu uniquement dans l’invite `config_token` du nœud. Garde le jeton et le fichier de configuration privés.
-4. Choisis **OneDrive Personal or Business**, sélectionne le bon lecteur, valide et quitte avec **q**.
+## 2. Créer la connexion OneDrive
 
-![Menu rclone config et option de création d’une connexion](./assets/remote.png)
+Entre **une réponse à la fois**, puis appuie sur **Entrée**. Le texte des questions peut varier selon la version.
 
-![Champ du nom de la connexion dans rclone config](./assets/nom.png)
+| Si rclone te demande…                          | Fais ceci                                                             |
+| ---------------------------------------------- | --------------------------------------------------------------------- |
+| New remote                                     | Tape `n`                                                              |
+| name                                           | Tape `onedrive`                                                       |
+| Storage                                        | Tape `onedrive` ou le numéro affiché à côté de **Microsoft OneDrive** |
+| client_id                                      | Appuie sur **Entrée**                                                 |
+| client_secret                                  | Appuie sur **Entrée**                                                 |
+| region                                         | Appuie sur **Entrée** pour le cloud Microsoft global                  |
+| Edit advanced config?                          | Tape `n`                                                              |
+| Use web browser to automatically authenticate? | Tape `n`                                                              |
 
-## 2. Monter OneDrive
+![Création d’une connexion dans rclone config](./assets/remote.png)
+
+![Champ du nom de la connexion](./assets/nom.png)
+
+Laisse le Shell Proxmox ouvert à l’invite **config_token>**.
+
+## 3. Autoriser rclone depuis ton PC Windows
+
+Sur **ton PC Windows**, ouvre **PowerShell**. Si rclone n’est pas installé, colle cette commande.
+
+```powershell
+winget install --id Rclone.Rclone --exact
+```
+
+Ferme puis rouvre PowerShell. Retourne dans le **Shell Proxmox**, copie la commande affichée qui commence par `rclone authorize "onedrive"`, puis colle **cette ligne entière dans PowerShell sur Windows**. Elle peut contenir un argument supplémentaire.
+
+Connecte-toi à Microsoft dans le navigateur. Copie le jeton que rclone affiche dans PowerShell et colle-le dans **config_token> sur Proxmox**. Garde ce jeton privé.
+
+Dans **Proxmox**, choisis **OneDrive Personal or Business**, sélectionne le bon lecteur, valide la connexion, puis tape `q` pour quitter l’assistant.
+
+## 4. Créer le dossier et monter OneDrive
+
+De retour dans le **Shell Proxmox**, colle ce bloc.
 
 ```bash
-rclone lsd onedrive:
-rclone mkdir onedrive:Proxmox-Backups
+rclone lsd onedrive: &&
+rclone mkdir onedrive:Proxmox-Backups &&
 mkdir -p /mnt/onedrive
+```
+
+Si le bloc se termine sans erreur, lance le montage.
+
+```bash
 rclone mount onedrive:Proxmox-Backups /mnt/onedrive --read-only
 ```
 
-Laisse ce terminal ouvert. Dans un second **Shell** sur le même nœud, vérifie le montage.
+Laisse ce Shell ouvert. Le montage peut rester silencieux. Ouvre un **second Shell Proxmox** depuis un autre onglet et vérifie le montage.
 
 ```bash
-findmnt --mountpoint /mnt/onedrive
-ls -lah /mnt/onedrive
+findmnt --mountpoint /mnt/onedrive && ls -lah /mnt/onedrive
 ```
 
-Pour démonter OneDrive, fais **Ctrl+C** dans le terminal qui exécute le montage. Le montage de ce tuto est temporaire.
+Le dossier peut être vide au début. Pour démonter, fais **Ctrl+C** dans le premier Shell. Le montage est temporaire et sert à consulter les fichiers.
 
-## 3. Copier une sauvegarde terminée
+## 5. Créer et copier une sauvegarde
 
-Dans Proxmox, ouvre **VM → Backup → Backup now**, choisis le stockage **local** s’il accepte les sauvegardes, puis attends **TASK OK**.
+Dans Proxmox, ouvre **VM → Backup → Backup now**, choisis le stockage **local**, puis lance la sauvegarde. Attends **TASK OK**. Les commandes ci-dessous utilisent le chemin par défaut du stockage `local`.
 
-Sur le nœud, liste les archives et adapte le nom du fichier à celui de ta sauvegarde.
+Dans le **second Shell Proxmox**, liste les archives.
 
 ```bash
 ls -lh /var/lib/vz/dump/
-archive='/var/lib/vz/dump/vzdump-qemu-100-EXEMPLE.vma.zst'
-rclone copyto "$archive" "onedrive:Proxmox-Backups/${archive##*/}" --progress
 ```
 
-Vérifie que la commande se termine sans erreur et que le fichier apparaît dans **OneDrive → Proxmox-Backups**. Pour restaurer, rapatrie l’archive vers un stockage Proxmox qui accepte les sauvegardes, puis ouvre son onglet **Backups → Restore**.
+Repère le nom de ton fichier `vzdump-qemu-…vma.zst`. Colle **tout le bloc suivant**. Quand le Shell te demande le nom, colle uniquement le nom du fichier et appuie sur **Entrée**.
 
-[rclone OneDrive](https://rclone.org/onedrive/) · [Authentification sans navigateur local](https://rclone.org/remote_setup/) · [Montage rclone](https://rclone.org/commands/rclone_mount/) · [Captures de l’assistant rclone, It's FOSS](https://itsfoss.com/use-onedrive-linux-rclone/)
+```bash
+copier_sauvegarde_onedrive() {
+    local nom archive
+    read -r -p "Nom exact du fichier de sauvegarde : " nom || return 1
+    archive="/var/lib/vz/dump/${nom}"
+    if [[ -z "$nom" || "$nom" == */* || ! -f "$archive" ]]; then
+        printf '%s\n' "Fichier introuvable. Vérifie le nom dans la liste."
+        return 1
+    fi
+    rclone copyto "$archive" "onedrive:Proxmox-Backups/$nom" --progress &&
+    rclone lsjson --stat "onedrive:Proxmox-Backups/$nom"
+}
+copier_sauvegarde_onedrive
+```
+
+Si la copie réussit, le dernier résultat affiche le **nom et la taille du fichier distant**. Tu peux aussi le retrouver dans **OneDrive → Proxmox-Backups**.
+
+Pour restaurer, télécharge l’archive depuis OneDrive vers le dossier de sauvegarde de Proxmox, puis ouvre **Nœud → local → Backups**, sélectionne l’archive et clique sur **Restore**.
+
+[rclone OneDrive](https://rclone.org/onedrive/) · [Autorisation depuis un autre PC](https://rclone.org/remote_setup/) · [Montage rclone](https://rclone.org/commands/rclone_mount/) · [Captures It's FOSS](https://itsfoss.com/use-onedrive-linux-rclone/)
