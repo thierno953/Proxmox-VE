@@ -1,0 +1,1 @@
+# Proxmox - P7 How to Add Physical Hard Drive or USB Storage to Proxmox VE
