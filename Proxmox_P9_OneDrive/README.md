@@ -15,7 +15,7 @@ Lancer l’assistant de configuration.
 ```bash
 rclone config
 ```
- 
+
 ## 2. Créer la connexion OneDrive
 
 Saisir une réponse à la fois, puis valider avec **Entrée**. Les invites peuvent varier selon la version de rclone.
@@ -107,4 +107,3 @@ Si la copie réussit, le dernier résultat affiche le **nom et la taille du fich
 Pour restaurer une VM, rapatrier l’archive vers le dossier de sauvegarde de Proxmox. Ouvrir **Node → local → Backups**, sélectionner l’archive, puis cliquer sur **Restore**.
 
 [rclone OneDrive](https://rclone.org/onedrive/) · [Autorisation depuis un autre PC](https://rclone.org/remote_setup/) · [Montage rclone](https://rclone.org/commands/rclone_mount/) · [Captures It's FOSS](https://itsfoss.com/use-onedrive-linux-rclone/)
- 
