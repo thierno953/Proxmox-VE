@@ -44,7 +44,15 @@ Si la partition ext4 contient des fichiers à garder, relève son **UUID** avec 
 mkdir -p /mnt/pve/disque-local
 ```
 
+```bash
+blkid /dev/sdb1
+```
+
 Ajoute cette ligne dans `/etc/fstab` en remplaçant `UUID_DE_LA_PARTITION` par celui de la partition ext4.
+
+```bash
+nano /etc/fstab
+```
 
 ```fstab
 UUID=UUID_DE_LA_PARTITION /mnt/pve/disque-local ext4 defaults,nofail 0 2
