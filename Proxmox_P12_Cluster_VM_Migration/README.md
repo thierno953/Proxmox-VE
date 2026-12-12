@@ -11,7 +11,7 @@ Création d’un cluster Proxmox VE 9, ajout d’un second nœud et migration d�
 
 Utiliser des noms d’hôte distincts, des IP fixes, des versions Proxmox VE 9 à jour et des horloges synchronisées. Vérifier la communication entre les nœuds sur le réseau Corosync. Si un pare-feu les sépare, autoriser **TCP 22** et **UDP 5405–5412** entre leurs adresses.
 
-Sur chaque nœud, ouvrir **Node → Shell**.
+Sur chaque nœud, ouvrir **Node -> Shell**.
 
 ```bash
 hostname -f
@@ -24,21 +24,21 @@ pveversion
 
 ## 2. Créer le cluster sur pve01
 
-Ouvrir **Datacenter → Cluster → Create Cluster**. Saisir `lab-pve` dans **Cluster Name**. Pour **Link 0**, sélectionner l’adresse locale utilisée pour Corosync, ici `192.168.10.15`. Cliquer sur **Create** et attendre **TASK OK**.
+Ouvrir **Datacenter -> Cluster -> Create Cluster**. Saisir `lab-pve` dans **Cluster Name**. Pour **Link 0**, sélectionner l’adresse locale utilisée pour Corosync, ici `192.168.10.15`. Cliquer sur **Create** et attendre **TASK OK**.
 
 ![Fenêtre Create Cluster](./assets/cluster-create.png)
 
-Dans **Datacenter → Cluster**, ouvrir **Join Information** et copier les informations d’adhésion.
+Dans **Datacenter -> Cluster**, ouvrir **Join Information** et copier les informations d’adhésion.
 
 ![Fenêtre Join Information](./assets/cluster-join-information.png)
 
 ## 3. Joindre pve02 et vérifier le quorum
 
-Sur `pve02`, ouvrir **Datacenter → Cluster → Join Cluster**. Coller les informations dans **Information**, saisir le mot de passe **root** de `pve01` et sélectionner l’adresse locale de `pve02` pour **Link 0**. Cliquer sur **Join**. Si la session web se déconnecte, se reconnecter après la fin de l’adhésion.
+Sur `pve02`, ouvrir **Datacenter -> Cluster -> Join Cluster**. Coller les informations dans **Information**, saisir le mot de passe **root** de `pve01` et sélectionner l’adresse locale de `pve02` pour **Link 0**. Cliquer sur **Join**. Si la session web se déconnecte, se reconnecter après la fin de l’adhésion.
 
 ![Fenêtre Join Cluster du second nœud](./assets/cluster-join.png)
 
-Dans **Node → Shell**, coller ces commandes.
+Dans **Node -> Shell**, coller ces commandes.
 
 ```bash
 pvecm status

@@ -20,19 +20,19 @@ sha256sum "$HOME/p15-restore-test.txt"
 
 Noter le SHA-256 obtenu.
 
-1. Dans Proxmox, ouvrir **VM → Backup → Backup now**.
-2. Choisir **Storage → synology-nfs**, **Mode → Snapshot** et **Compression → ZSTD**. Le mode **Snapshot** permet de sauvegarder une VM en cours d’exécution. Pour un test à froid, arrêter d’abord la VM et choisir **Stop**.
+1. Dans Proxmox, ouvrir **VM -> Backup -> Backup now**.
+2. Choisir **Storage -> synology-nfs**, **Mode -> Snapshot** et **Compression -> ZSTD**. Le mode **Snapshot** permet de sauvegarder une VM en cours d’exécution. Pour un test à froid, arrêter d’abord la VM et choisir **Stop**.
 3. Cliquer sur **Backup** et attendre **TASK OK**. Consulter le journal pour vérifier que les disques attendus ont été inclus.
 
 ![Onglet Backup de la VM et bouton Backup now](./assets/backup.jpg)
 
 ## 2. Restaurer sous un nouvel ID
 
-Ouvrir **Node → synology-nfs → Backups**, sélectionner l’archive de la VM `100`, puis cliquer sur **Restore**.
+Ouvrir **Node -> synology-nfs -> Backups**, sélectionner l’archive de la VM `100`, puis cliquer sur **Restore**.
 
 ![Sélection de l’archive dans Backups](./assets/select-backup.jpg)
 
-Dans la fenêtre de restauration, renseigner **VM ID → 9100** et **Storage → local-lvm**. Si les options sont affichées, cocher **Unique** pour générer de nouvelles adresses MAC et laisser **Start after restore** décoché. Lancer **Restore** et attendre **TASK OK**.
+Dans la fenêtre de restauration, renseigner **VM ID -> 9100** et **Storage -> local-lvm**. Si les options sont affichées, cocher **Unique** pour générer de nouvelles adresses MAC et laisser **Start after restore** décoché. Lancer **Restore** et attendre **TASK OK**.
 
 ![Fenêtre de restauration avec les champs Storage et VM ID](./assets/restore.jpg)
 
@@ -40,7 +40,7 @@ Les captures illustrent les menus avec les valeurs d’un autre lab.
 
 ## 3. Valider la restauration
 
-1. Avant **Start**, ouvrir **VM 9100 → Hardware → Network Device → Edit** et cocher **Disconnect**, ou utiliser un bridge de test isolé. Une nouvelle adresse MAC ne change pas l’IP statique configurée dans l’OS.
+1. Avant **Start**, ouvrir **VM 9100 -> Hardware -> Network Device -> Edit** et cocher **Disconnect**, ou utiliser un bridge de test isolé. Une nouvelle adresse MAC ne change pas l’IP statique configurée dans l’OS.
 2. Démarrer la VM restaurée, puis ouvrir **Console**. Vérifier le démarrage et le fichier témoin. Dans la VM Linux restaurée, exécuter avec le même compte.
 
 ```bash
@@ -53,7 +53,7 @@ La restauration est validée lorsque la VM démarre et que le fichier témoin pr
 
 ## 4. Planifier les sauvegardes
 
-Ouvrir **Datacenter → Backup → Add**. Sélectionner le **Node**, le **Storage**, la **Schedule** et les VM à sauvegarder. Dans **Retention**, définir par exemple **Keep Last → 7**. Enregistrer et vérifier le résultat de la première exécution dans **Tasks**.
+Ouvrir **Datacenter -> Backup -> Add**. Sélectionner le **Node**, le **Storage**, la **Schedule** et les VM à sauvegarder. Dans **Retention**, définir par exemple **Keep Last -> 7**. Enregistrer et vérifier le résultat de la première exécution dans **Tasks**.
 
 ![Paramètres généraux d’une tâche de sauvegarde planifiée](./assets/backup-job.png)
 

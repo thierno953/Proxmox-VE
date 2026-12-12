@@ -2,7 +2,7 @@
 
 ## 1. Identifier le disque
 
-Connecte le disque au serveur Proxmox. Ouvre **Nœud → Disks** et repère-le par sa capacité, son modèle et son numéro de série. Au besoin, vérifie dans **Shell**.
+Connecte le disque au serveur Proxmox. Ouvre **Nœud -> Disks** et repère-le par sa capacité, son modèle et son numéro de série. Au besoin, vérifie dans **Shell**.
 
 ```bash
 lsblk -o NAME,SIZE,MODEL,SERIAL,TRAN,FSTYPE,MOUNTPOINTS
@@ -12,8 +12,8 @@ lsblk -o NAME,SIZE,MODEL,SERIAL,TRAN,FSTYPE,MOUNTPOINTS
 
 ## 2. Créer le stockage
 
-1. Si tu veux réutiliser un disque dont tu peux effacer le contenu et qu’il n’apparaît pas dans la liste des disques disponibles, sélectionne-le dans **Nœud → Disks → Wipe Disk**. Vérifie encore sa taille et son numéro de série avant de confirmer.
-2. Ouvre **Nœud → Disks → Directory → Create: Directory**.
+1. Si tu veux réutiliser un disque dont tu peux effacer le contenu et qu’il n’apparaît pas dans la liste des disques disponibles, sélectionne-le dans **Nœud -> Disks -> Wipe Disk**. Vérifie encore sa taille et son numéro de série avant de confirmer.
+2. Ouvre **Nœud -> Disks -> Directory -> Create: Directory**.
 
 ![Menu Directory et bouton Create: Directory](./assets/menu-directory.png)
 
@@ -23,14 +23,14 @@ lsblk -o NAME,SIZE,MODEL,SERIAL,TRAN,FSTYPE,MOUNTPOINTS
 
 ## 3. Choisir le contenu et vérifier
 
-Dans **Datacenter → Storage → disque-local → Edit**, règle **Content** sur **VZDump backup file** pour les sauvegardes ou **ISO image** pour les ISO. Pour un disque USB amovible, utilise-le pour ces fichiers et garde les disques des VM sur un stockage fixe.
+Dans **Datacenter -> Storage -> disque-local -> Edit**, règle **Content** sur **VZDump backup file** pour les sauvegardes ou **ISO image** pour les ISO. Pour un disque USB amovible, utilise-le pour ces fichiers et garde les disques des VM sur un stockage fixe.
 
 ```bash
 findmnt --mountpoint /mnt/pve/disque-local
 pvesm status
 ```
 
-Vérifie que le disque est monté et que le stockage est **active**. Pour tester une sauvegarde, ouvre **VM → Backup → Backup now**, choisis `disque-local`, puis vérifie que l’archive apparaît dans **Backups**.
+Vérifie que le disque est monté et que le stockage est **active**. Pour tester une sauvegarde, ouvre **VM -> Backup -> Backup now**, choisis `disque-local`, puis vérifie que l’archive apparaît dans **Backups**.
 
 ![Stockage Directory accessible dans le nœud Proxmox](./assets/stockage.png)
 

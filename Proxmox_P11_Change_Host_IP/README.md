@@ -22,7 +22,7 @@ command -v ifreload
 ls -l /etc/network/interfaces*
 ```
 
-Repérer le bridge qui porte l’ancienne IP. Si `interfaces.new` existe, traiter les modifications en attente dans **Node → System → Network** avant de continuer.
+Repérer le bridge qui porte l’ancienne IP. Si `interfaces.new` existe, traiter les modifications en attente dans **Node -> System -> Network** avant de continuer.
 
 ```bash
 backup_dir=$(mktemp -d /root/pve-network-before.XXXXXXXX)
@@ -74,7 +74,7 @@ ip route show default &&
 getent hosts "$(hostname -f)"
 ```
 
-Pour l’exemple, tester la passerelle avec `ping -c 3 192.168.1.1`. Depuis un poste du nouveau réseau, ouvrir **https://192.168.1.15:8006**. Si les serveurs DNS ont changé, mettre à jour **Node → System → DNS → Edit**. Mettre aussi à jour l’enregistrement DNS du nom du nœud s’il existe. Vérifier la connectivité des VM qui utilisent le bridge.
+Pour l’exemple, tester la passerelle avec `ping -c 3 192.168.1.1`. Depuis un poste du nouveau réseau, ouvrir **https://192.168.1.15:8006**. Si les serveurs DNS ont changé, mettre à jour **Node -> System -> DNS -> Edit**. Mettre aussi à jour l’enregistrement DNS du nom du nœud s’il existe. Vérifier la connectivité des VM qui utilisent le bridge.
 
 ## 4. Revenir à l’ancienne configuration
 

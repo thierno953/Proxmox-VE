@@ -1,6 +1,6 @@
 # Proxmox VE – P10 · Move a VM Between Proxmox Nodes Without a Cluster
 
-Transfert d’une VM QEMU entre deux hôtes Proxmox VE indépendants par **Backup → Copy → Restore**. La VM source reste arrêtée entre la sauvegarde et la validation sur la cible.
+Transfert d’une VM QEMU entre deux hôtes Proxmox VE indépendants par **Backup -> Copy -> Restore**. La VM source reste arrêtée entre la sauvegarde et la validation sur la cible.
 
 ## 1. Préparer les deux hôtes
 
@@ -10,11 +10,11 @@ Transfert d’une VM QEMU entre deux hôtes Proxmox VE indépendants par **Backu
 
 ## 2. Sauvegarder la VM sur la source
 
-Arrêter proprement la VM avec **Shutdown** et attendre l’état **Stopped**. Ouvrir **VM → Backup → Backup now**, choisir **Storage → local**, **Mode → Stop** et **Compression → ZSTD**. Attendre **TASK OK**.
+Arrêter proprement la VM avec **Shutdown** et attendre l’état **Stopped**. Ouvrir **VM -> Backup -> Backup now**, choisir **Storage -> local**, **Mode -> Stop** et **Compression -> ZSTD**. Attendre **TASK OK**.
 
 ![Onglet Backup de la VM et bouton Backup now](./assets/backup.jpg)
 
-Dans **Node source → Shell**, relever le nom exact de l’archive.
+Dans **Node source -> Shell**, relever le nom exact de l’archive.
 
 ```bash
 ls -lht /var/lib/vz/dump/vzdump-qemu-*.vma.zst
@@ -22,7 +22,7 @@ ls -lht /var/lib/vz/dump/vzdump-qemu-*.vma.zst
 
 ## 3. Copier l’archive sur la cible
 
-Dans **Node cible → Shell**, coller le bloc complet. Saisir l’IP du nœud source et le nom du fichier relevé à l’étape 2. Le transfert utilise un accès SSH autorisé au compte `root` sur la source. À la première connexion, vérifier l’empreinte SSH avant de l’accepter.
+Dans **Node cible -> Shell**, coller le bloc complet. Saisir l’IP du nœud source et le nom du fichier relevé à l’étape 2. Le transfert utilise un accès SSH autorisé au compte `root` sur la source. À la première connexion, vérifier l’empreinte SSH avant de l’accepter.
 
 ```bash
 copier_archive_vm() {
@@ -55,11 +55,11 @@ Le nom définitif apparaît une fois la copie terminée. Une archive déjà pré
 
 ## 4. Restaurer sur la cible
 
-1. Ouvrir **Node cible → local → Backups**, sélectionner l’archive, puis cliquer sur **Restore**.
+1. Ouvrir **Node cible -> local -> Backups**, sélectionner l’archive, puis cliquer sur **Restore**.
 
 ![Sélection d’une sauvegarde et bouton Restore](./assets/select-backup.jpg)
 
-2. Dans **Restore VM**, sélectionner **Storage → local-lvm** ou un autre stockage acceptant les disques de VM. Saisir un **VM ID** libre et laisser **Start after restore** décoché si l’option apparaît. Cliquer sur **Restore** et attendre **TASK OK**.
+2. Dans **Restore VM**, sélectionner **Storage -> local-lvm** ou un autre stockage acceptant les disques de VM. Saisir un **VM ID** libre et laisser **Start after restore** décoché si l’option apparaît. Cliquer sur **Restore** et attendre **TASK OK**.
 
 ![Fenêtre Restore VM et paramètres de destination](./assets/restore.jpg)
 
@@ -67,7 +67,7 @@ Les captures illustrent les mêmes menus avec un stockage Synology. Cette procé
 
 ## 5. Vérifier la VM restaurée
 
-Dans **VM → Hardware**, vérifier le **Bridge**, le **VLAN Tag** et les périphériques avant de cliquer sur **Start**. Contrôler le démarrage dans **Console**, puis tester l’adresse IP et les services. Garder la VM source arrêtée pour éviter les conflits d’adresse IP ou de MAC.
+Dans **VM -> Hardware**, vérifier le **Bridge**, le **VLAN Tag** et les périphériques avant de cliquer sur **Start**. Contrôler le démarrage dans **Console**, puis tester l’adresse IP et les services. Garder la VM source arrêtée pour éviter les conflits d’adresse IP ou de MAC.
 
 Pour revenir à la source, arrêter d’abord la VM cible. Les modifications effectuées sur la cible depuis le transfert restent sur celle-ci.
 

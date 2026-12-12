@@ -11,13 +11,13 @@ Ce lab utilise un dossier Synology dédié aux sauvegardes. Remplace les valeurs
 
 ## 1. Activer NFS dans DSM
 
-Ouvre **Panneau de configuration → Services de fichiers → NFS**, active le service NFS et clique sur **Appliquer**. Le tuto utilise **NFSv3**.
+Ouvre **Panneau de configuration -> Services de fichiers -> NFS**, active le service NFS et clique sur **Appliquer**. Le tuto utilise **NFSv3**.
 
 ![Activation du service NFS dans DSM](./assets/service-nfs.jpg)
 
 ## 2. Créer le dossier partagé Proxmox-Backups
 
-1. Dans DSM, ouvre **Panneau de configuration → Dossier partagé → Créer → Créer un dossier partagé**.
+1. Dans DSM, ouvre **Panneau de configuration -> Dossier partagé -> Créer -> Créer un dossier partagé**.
 
 ![Menu de création d’un dossier partagé dans DSM](./assets/dsm-creer-dossier.png)
 
@@ -29,7 +29,7 @@ Ouvre **Panneau de configuration → Services de fichiers → NFS**, active le s
 
 ## 3. Autoriser Proxmox sur le partage
 
-Sélectionne **Proxmox-Backups**, puis ouvre **Modifier → Autorisations NFS → Créer**.
+Sélectionne **Proxmox-Backups**, puis ouvre **Modifier -> Autorisations NFS -> Créer**.
 
 | Champ DSM        | Valeur                                                                                             |
 | ---------------- | -------------------------------------------------------------------------------------------------- |
@@ -44,7 +44,7 @@ Enregistre et relève le **chemin de montage** affiché par DSM. NFS avec `sys` 
 
 ## 4. Ajouter le stockage dans Proxmox
 
-Ouvre **Datacenter → Storage → Add → NFS**.
+Ouvre **Datacenter -> Storage -> Add -> NFS**.
 
 | Champ       | Valeur                                                         |
 | ----------- | -------------------------------------------------------------- |
@@ -68,7 +68,7 @@ pvesm status
 findmnt --mountpoint /mnt/pve/synology-nfs
 ```
 
-Ouvre **VM → Backup → Backup now**, choisis `synology-nfs` et lance la sauvegarde. Attends **TASK OK**, puis vérifie la présence de l’archive dans **Nœud → synology-nfs → Backups** ou dans le sous-dossier `dump` du partage Synology.
+Ouvre **VM -> Backup -> Backup now**, choisis `synology-nfs` et lance la sauvegarde. Attends **TASK OK**, puis vérifie la présence de l’archive dans **Nœud -> synology-nfs -> Backups** ou dans le sous-dossier `dump` du partage Synology.
 
 ![Sélection du stockage Synology comme destination de sauvegarde](./assets/sauvegarde.jpg)
 

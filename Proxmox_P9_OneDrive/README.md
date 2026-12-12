@@ -4,7 +4,7 @@ Configuration de Microsoft OneDrive avec rclone sur Proxmox VE. Le montage tempo
 
 ## 1. Installer rclone sur Proxmox
 
-Dans l’interface web de Proxmox VE, ouvrir **Node → Shell**. La session s’ouvre avec le compte `root`.
+Dans l’interface web de Proxmox VE, ouvrir **Node -> Shell**. La session s’ouvre avec le compte `root`.
 
 ```bash
 apt update && apt install -y rclone fuse3
@@ -67,7 +67,7 @@ Si les commandes se terminent sans erreur, lancer le montage.
 rclone mount onedrive:Proxmox-Backups /mnt/onedrive --read-only
 ```
 
-Laisser le premier **Shell** ouvert. Dans un second onglet Proxmox, ouvrir **Node → Shell** et vérifier le montage.
+Laisser le premier **Shell** ouvert. Dans un second onglet Proxmox, ouvrir **Node -> Shell** et vérifier le montage.
 
 ```bash
 findmnt --mountpoint /mnt/onedrive && ls -lah /mnt/onedrive
@@ -77,7 +77,7 @@ Le dossier peut être vide au début. Pour démonter le dossier, utiliser **Ctrl
 
 ## 5. Créer et copier une sauvegarde
 
-Dans Proxmox, ouvrir **VM → Backup → Backup now**. Sélectionner **local** dans **Storage**, lancer la sauvegarde et attendre **TASK OK**. Les commandes ci-dessous utilisent le chemin par défaut du stockage `local`.
+Dans Proxmox, ouvrir **VM -> Backup -> Backup now**. Sélectionner **local** dans **Storage**, lancer la sauvegarde et attendre **TASK OK**. Les commandes ci-dessous utilisent le chemin par défaut du stockage `local`.
 
 Dans le **second Shell Proxmox**, lister les archives.
 
@@ -102,8 +102,8 @@ copier_sauvegarde_onedrive() {
 copier_sauvegarde_onedrive
 ```
 
-Si la copie réussit, le dernier résultat affiche le **nom et la taille du fichier distant**. Le fichier apparaît également dans **OneDrive → Proxmox-Backups**.
+Si la copie réussit, le dernier résultat affiche le **nom et la taille du fichier distant**. Le fichier apparaît également dans **OneDrive -> Proxmox-Backups**.
 
-Pour restaurer une VM, rapatrier l’archive vers le dossier de sauvegarde de Proxmox. Ouvrir **Node → local → Backups**, sélectionner l’archive, puis cliquer sur **Restore**.
+Pour restaurer une VM, rapatrier l’archive vers le dossier de sauvegarde de Proxmox. Ouvrir **Node -> local -> Backups**, sélectionner l’archive, puis cliquer sur **Restore**.
 
 [rclone OneDrive](https://rclone.org/onedrive/) · [Autorisation depuis un autre PC](https://rclone.org/remote_setup/) · [Montage rclone](https://rclone.org/commands/rclone_mount/) · [Captures It's FOSS](https://itsfoss.com/use-onedrive-linux-rclone/)

@@ -34,7 +34,7 @@ Le compte dédié reçoit **Modification** sur le dossier NTFS et **Modification
 
 ## 2. Ajouter le stockage à Proxmox
 
-Ouvre **Datacenter → Storage → Add → SMB/CIFS**.
+Ouvre **Datacenter -> Storage -> Add -> SMB/CIFS**.
 
 ![Menu Add avec SMB/CIFS](./assets/ajouter-smb.png)
 
@@ -55,7 +55,7 @@ Clique sur **Add**. Les captures montrent les valeurs d’un autre lab.
 
 ## 3. Tester une sauvegarde
 
-Ouvre **VM → Backup → Backup now**, choisis **windows-smb** et lance la sauvegarde. Attends **TASK OK**, puis vérifie que l’archive apparaît dans **Nœud → windows-smb → Backups** et dans le dossier `C:\Proxmox-Backups\dump` sous Windows.
+Ouvre **VM -> Backup -> Backup now**, choisis **windows-smb** et lance la sauvegarde. Attends **TASK OK**, puis vérifie que l’archive apparaît dans **Nœud -> windows-smb -> Backups** et dans le dossier `C:\Proxmox-Backups\dump` sous Windows.
 
 ![Stockage SMB/CIFS ajouté dans Proxmox](./assets/stockage-smb.png)
 

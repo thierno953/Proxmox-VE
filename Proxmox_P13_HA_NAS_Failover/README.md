@@ -20,7 +20,7 @@ apt update && apt install -y corosync-qnetd
 systemctl is-active corosync-qnetd
 ```
 
-Dans **Node → Shell**, sur **chacun des deux nœuds Proxmox**.
+Dans **Node -> Shell**, sur **chacun des deux nœuds Proxmox**.
 
 ```bash
 apt update && apt install -y corosync-qdevice
@@ -39,7 +39,7 @@ Attendre **Quorate: Yes**, **Expected votes: 3** et **Total votes: 3** avant le 
 
 Dans DSM, créer un dossier partagé dédié, par exemple `Proxmox-VMs`. Autoriser **les deux IP Proxmox** en lecture/écriture et relever le chemin de montage exact. Le P8 détaille la configuration du partage DSM.
 
-Dans **Datacenter → Storage → Add → NFS**, définir **ID** sur `nas-ha`, **Server** sur l’IP du NAS et **Export** sur le chemin indiqué par DSM. Choisir **Disk image** dans **Content** et rendre le stockage disponible sur les deux nœuds. La capture montre le même formulaire avec un autre type de contenu.
+Dans **Datacenter -> Storage -> Add -> NFS**, définir **ID** sur `nas-ha`, **Server** sur l’IP du NAS et **Export** sur le chemin indiqué par DSM. Choisir **Disk image** dans **Content** et rendre le stockage disponible sur les deux nœuds. La capture montre le même formulaire avec un autre type de contenu.
 
 ![Formulaire Add NFS dans Proxmox](./assets/stockage-nfs.jpg)
 
@@ -49,11 +49,11 @@ Dans le **Shell** de chaque nœud, vérifier que `nas-ha` apparaît comme **acti
 pvesm status
 ```
 
-Créer une VM de test sur `nas-ha` ou déplacer ses disques avec **VM → Hardware → Disk Action → Move Storage**. Vérifier également l’accès aux disques **EFI** et **TPM** si la VM en utilise. Éjecter les ISO locales, retirer les périphériques physiques propres à un nœud et vérifier que le **Bridge** et le **VLAN Tag** sont utilisables sur les deux hôtes. Le nœud de secours doit disposer d’assez de RAM et de CPU pour redémarrer la VM.
+Créer une VM de test sur `nas-ha` ou déplacer ses disques avec **VM -> Hardware -> Disk Action -> Move Storage**. Vérifier également l’accès aux disques **EFI** et **TPM** si la VM en utilise. Éjecter les ISO locales, retirer les périphériques physiques propres à un nœud et vérifier que le **Bridge** et le **VLAN Tag** sont utilisables sur les deux hôtes. Le nœud de secours doit disposer d’assez de RAM et de CPU pour redémarrer la VM.
 
 ## 3. Ajouter la VM à HA
 
-Sur `pve01`, démarrer la VM de test. Ouvrir **Datacenter → HA → Resources → Add**, sélectionner la VM et régler **Request State** sur **started**. Ajouter la ressource et vérifier son état.
+Sur `pve01`, démarrer la VM de test. Ouvrir **Datacenter -> HA -> Resources -> Add**, sélectionner la VM et régler **Request State** sur **started**. Ajouter la ressource et vérifier son état.
 
 ![Ajout d’une VM comme ressource HA](./assets/ha-add-resource.png)
 
@@ -67,7 +67,7 @@ Vérifier que la ressource `vm:<VMID>` apparaît comme **started** sur `pve01`.
 
 Utiliser une VM de lab sauvegardée. Depuis un poste externe, vérifier d’abord que son service répond. Préparer l’accès web ou console à `pve02`, puis simuler une perte d’alimentation sur **pve01 uniquement**, par exemple en éteignant brutalement sa VM hôte si le lab Proxmox est virtualisé. Laisser le NAS, le QDevice et `pve02` allumés.
 
-Sur **pve02 → Shell**, observer les états.
+Sur **pve02 -> Shell**, observer les états.
 
 ```bash
 pvecm status

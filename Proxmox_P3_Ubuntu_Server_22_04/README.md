@@ -2,7 +2,7 @@
 
 ## 1. Importer l’ISO
 
-Télécharge [Ubuntu Server 22.04 LTS (amd64)](https://releases.ubuntu.com/22.04/). Dans Proxmox, ouvre **Nœud → local → ISO Images → Upload** et sélectionne l’ISO `ubuntu-22.04.*-live-server-amd64.iso`.
+Télécharge [Ubuntu Server 22.04 LTS (amd64)](https://releases.ubuntu.com/22.04/). Dans Proxmox, ouvre **Nœud -> local -> ISO Images -> Upload** et sélectionne l’ISO `ubuntu-22.04.*-live-server-amd64.iso`.
 
 ## 2. Créer la VM
 
@@ -34,7 +34,7 @@ Vérifie le récapitulatif, clique sur **Finish**, démarre la VM et ouvre **Con
 
 ![Option d’installation d’OpenSSH Server](./assets/Ubuntu-Server-SSH.png)
 
-5. À la fin, clique sur **Reboot Now**. Si l’installateur demande de retirer le média, ouvre **VM → Hardware → CD/DVD Drive → Edit**, sélectionne **Do not use any media**, puis appuie sur **Entrée** dans la console.
+5. À la fin, clique sur **Reboot Now**. Si l’installateur demande de retirer le média, ouvre **VM -> Hardware -> CD/DVD Drive -> Edit**, sélectionne **Do not use any media**, puis appuie sur **Entrée** dans la console.
 
 ![Fin de l’installation et bouton Reboot Now](./assets/Ubuntu-Server-Installation-Finishes.png)
 

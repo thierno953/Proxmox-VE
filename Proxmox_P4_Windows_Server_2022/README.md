@@ -2,7 +2,7 @@
 
 ## 1. Importer les deux ISO
 
-Télécharge l’[ISO Windows Server 2022](https://www.microsoft.com/fr-fr/evalcenter/evaluate-windows-server-2022) et l’[ISO VirtIO stable](https://fedorapeople.org/groups/virt/virtio-win/direct-downloads/stable-virtio/virtio-win.iso). Importe-les dans **Nœud → local → ISO Images → Upload**.
+Télécharge l’[ISO Windows Server 2022](https://www.microsoft.com/fr-fr/evalcenter/evaluate-windows-server-2022) et l’[ISO VirtIO stable](https://fedorapeople.org/groups/virt/virtio-win/direct-downloads/stable-virtio/virtio-win.iso). Importe-les dans **Nœud -> local -> ISO Images -> Upload**.
 
 ![Import de l’ISO Windows Server 2022 dans Proxmox](./assets/iso.jpg)
 
@@ -20,7 +20,7 @@ Clique sur **Create VM** et utilise ces réglages de lab.
 | Memory  | **4096 MiB**                                                                                                            |
 | Network | Bridge **vmbr0** si c’est ton LAN, modèle **VirtIO**                                                                    |
 
-Après **Finish**, ouvre **VM → Hardware → Add → CD/DVD Drive** et monte l’ISO **VirtIO** dans ce second lecteur. Démarre la VM, ouvre **Console** et appuie sur une touche si le démarrage depuis le CD est demandé.
+Après **Finish**, ouvre **VM -> Hardware -> Add -> CD/DVD Drive** et monte l’ISO **VirtIO** dans ce second lecteur. Démarre la VM, ouvre **Console** et appuie sur une touche si le démarrage depuis le CD est demandé.
 
 ![Ajout du second lecteur CD/DVD VirtIO](./assets/second-cd.jpg)
 
@@ -31,7 +31,7 @@ Après **Finish**, ouvre **VM → Hardware → Add → CD/DVD Drive** et monte l
 
 ![Sélection de l’édition avec Desktop Experience](./assets/edition.jpg)
 
-3. Si aucun disque ne s’affiche, clique sur **Load driver → Browse**. Sur le CD **VirtIO**, ouvre `vioscsi\2k22\amd64`, sélectionne le pilote SCSI proposé, puis clique sur **Next**.
+3. Si aucun disque ne s’affiche, clique sur **Load driver -> Browse**. Sur le CD **VirtIO**, ouvre `vioscsi\2k22\amd64`, sélectionne le pilote SCSI proposé, puis clique sur **Next**.
 
 ![Chargement du pilote du disque VirtIO SCSI](./assets/load-driver.jpg)
 

@@ -5,8 +5,8 @@ Exemple du lab P12–P13. Le nœud `pve01` reste en service. Le nœud `pve02` es
 ## 1. Préparer le retrait
 
 1. Sauvegarder les VM et les conteneurs de `pve02`. Les transférer vers `pve01` avec **Migrate**, puis vérifier leur démarrage et le stockage.
-2. Dans **Datacenter → HA → Rules**, vérifier les règles qui utilisent `pve02` et les adapter avant le retrait. Dans **Datacenter → Replication**, retirer les tâches qui ciblent ce nœud.
-3. Vérifier que les deux nœuds sont en ligne. Sur **pve01 → Shell**, contrôler l’état du cluster.
+2. Dans **Datacenter -> HA -> Rules**, vérifier les règles qui utilisent `pve02` et les adapter avant le retrait. Dans **Datacenter -> Replication**, retirer les tâches qui ciblent ce nœud.
+3. Vérifier que les deux nœuds sont en ligne. Sur **pve01 -> Shell**, contrôler l’état du cluster.
 
 ![Fenêtre Migrate pour transférer une VM](./assets/migrate.png)
 
@@ -18,7 +18,7 @@ ha-manager status
 
 ## 2. Retirer le QDevice du P13
 
-Si le cluster utilise un **QDevice**, le retirer depuis **pve01 → Shell** pendant que les deux nœuds sont en ligne.
+Si le cluster utilise un **QDevice**, le retirer depuis **pve01 -> Shell** pendant que les deux nœuds sont en ligne.
 
 ```bash
 pvecm qdevice remove
@@ -27,7 +27,7 @@ pvecm status
 
 ## 3. Retirer pve02 du cluster
 
-Arrêter `pve02` proprement et confirmer depuis sa console qu’il est éteint. Le maintenir éteint et isolé du réseau du cluster. Sur **pve01 → Shell**, exécuter la commande suivante.
+Arrêter `pve02` proprement et confirmer depuis sa console qu’il est éteint. Le maintenir éteint et isolé du réseau du cluster. Sur **pve01 -> Shell**, exécuter la commande suivante.
 
 ```bash
 pvecm delnode pve02
@@ -52,7 +52,7 @@ Vérifier que `pve01` est le seul membre et que le cluster est **Quorate**. Test
 
 ## Supprimer uniquement une règle HA
 
-Dans Proxmox VE 9, les anciennes **HA Groups** sont remplacées par les **HA Rules** d’affinité. Dans **Datacenter → HA → Rules**, sélectionner la règle d’affinité concernée, vérifier quelles ressources elle couvre, puis cliquer sur **Remove**. La suppression de cette règle enlève sa contrainte de placement. L’appartenance des nœuds au cluster est gérée avec `pvecm`.
+Dans Proxmox VE 9, les anciennes **HA Groups** sont remplacées par les **HA Rules** d’affinité. Dans **Datacenter -> HA -> Rules**, sélectionner la règle d’affinité concernée, vérifier quelles ressources elle couvre, puis cliquer sur **Remove**. La suppression de cette règle enlève sa contrainte de placement. L’appartenance des nœuds au cluster est gérée avec `pvecm`.
 
 ![Vue HA Rules de Proxmox VE](./assets/ha-rules.png)
 

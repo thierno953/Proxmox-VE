@@ -61,7 +61,7 @@ Depuis un autre PC sur le réseau de gestion, ouvre `https://<IP-Proxmox>:8006`.
 
 ## 7. Configurer les dépôts après l’installation
 
-Pour un **lab sans abonnement**, ouvre **Nœud → Updates → Repositories**.
+Pour un **lab sans abonnement**, ouvre **Nœud -> Updates -> Repositories**.
 
 1. Sélectionne le dépôt **pve-enterprise** et clique sur **Disable**.
 2. Clique sur **Add**, sélectionne **No-Subscription**, puis confirme avec **Add**.
@@ -70,6 +70,6 @@ Pour un **lab sans abonnement**, ouvre **Nœud → Updates → Repositories**.
 
 ## 8. Mettre Proxmox à jour
 
-Dans **Nœud → Updates**, clique sur **Refresh** et attends la fin sans erreur. Clique sur **Upgrade**, vérifie les paquets proposés, puis confirme si demandé. Redémarre le nœud si un nouveau noyau a été installé.
+Dans **Nœud -> Updates**, clique sur **Refresh** et attends la fin sans erreur. Clique sur **Upgrade**, vérifie les paquets proposés, puis confirme si demandé. Redémarre le nœud si un nouveau noyau a été installé.
 
 [Documentation et captures officielles Proxmox](https://github.com/proxmox/pve-docs/blob/master/pve-installation.adoc) · [Dépôts Proxmox VE](https://github.com/proxmox/pve-docs/blob/master/pve-package-repos.adoc)
