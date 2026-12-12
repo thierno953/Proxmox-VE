@@ -1,0 +1,15 @@
+# Proxmox - P15 Backup and Restore Virtual Machines in Proxmox VE
+
+![Backup and Restore Virtual Machines](./assets/00.png)
+![Backup and Restore Virtual Machines](./assets/01.png)
+![Backup and Restore Virtual Machines](./assets/02.png)
+![Backup and Restore Virtual Machines](./assets/03.png)
+![Backup and Restore Virtual Machines](./assets/04.png)
+![Backup and Restore Virtual Machines](./assets/05.png)
+![Backup and Restore Virtual Machines](./assets/06.png)
+![Backup and Restore Virtual Machines](./assets/07.png)
+![Backup and Restore Virtual Machines](./assets/08.png)
+![Backup and Restore Virtual Machines](./assets/09.png)
+![Backup and Restore Virtual Machines](./assets/10.png)
+![Backup and Restore Virtual Machines](./assets/11.png)
+![Backup and Restore Virtual Machines](./assets/12.png)
