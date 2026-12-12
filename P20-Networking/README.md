@@ -18,13 +18,13 @@ bridge link
 cp -a /etc/network/interfaces "/root/interfaces-p20-$(date +%F-%H%M%S).bak"
 ```
 
-Ouvrir **Node → System → Network → Create → Linux Bridge**. Saisir **Name → vmbr1**, laisser **IPv4/CIDR**, **Gateway**, **IPv6** et **Bridge ports** vides. Cocher **Autostart**. Cliquer sur **Create → Apply Configuration**. Conserver les réglages existants de `vmbr0`.
+Ouvrir **Node -> System -> Network -> Create -> Linux Bridge**. Saisir **Name -> vmbr1**, laisser **IPv4/CIDR**, **Gateway**, **IPv6** et **Bridge ports** vides. Cocher **Autostart**. Cliquer sur **Create -> Apply Configuration**. Conserver les réglages existants de `vmbr0`.
 
 ![Écran Network de Proxmox dans la documentation Netgate](./assets/bridges.png)
 
 ## 2. Tester deux VM sur le bridge
 
-Dans chaque VM de test, raccorder une interface à **vmbr1** via **Hardware → Network Device → Edit**. Utiliser uniquement ce réseau pour le test.
+Dans chaque VM de test, raccorder une interface à **vmbr1** via **Hardware -> Network Device -> Edit**. Utiliser uniquement ce réseau pour le test.
 
 ![Sélection du bridge dans l’assistant de création d’une VM](./assets/gui-create-vm-network.png)
 
