@@ -4,7 +4,7 @@ Configuration d’une cible SMTP et d’une règle qui envoie un e-mail après c
 
 ## 1. Ajouter la cible SMTP
 
-Ouvrir **Datacenter → Notifications → Notification Targets → Add → SMTP**.
+Ouvrir **Datacenter -> Notifications -> Notification Targets -> Add -> SMTP**.
 
 Exemple avec Gmail. Activer la validation en deux étapes sur le compte Google et créer un **App Password** si l’option est disponible. Les paramètres SMTP dépendent du fournisseur.
 
@@ -31,13 +31,13 @@ Cliquer sur **Add**, sélectionner `smtp-backup`, puis cliquer sur **Test**. Vé
 
 ## 2. Filtrer les notifications de sauvegarde
 
-Dans **Datacenter → Notifications → Notification Matchers**, cliquer sur **Add**.
+Dans **Datacenter -> Notifications -> Notification Matchers**, cliquer sur **Add**.
 
-| Onglet            | Paramètre                                                                                              |
-| ----------------- | ------------------------------------------------------------------------------------------------------ |
-| General           | Nom `backup-email`, règle activée                                                                      |
-| Match Rules       | Ajouter **Match Field** avec **Match Type → Exact**, **Field → Notification Type**, **Value → vzdump** |
-| Targets to Notify | Sélectionner `smtp-backup`                                                                             |
+| Onglet            | Paramètre                                                                                                 |
+| ----------------- | --------------------------------------------------------------------------------------------------------- |
+| General           | Nom `backup-email`, règle activée                                                                         |
+| Match Rules       | Ajouter **Match Field** avec **Match Type -> Exact**, **Field -> Notification Type**, **Value -> vzdump** |
+| Targets to Notify | Sélectionner `smtp-backup`                                                                                |
 
 Enregistrer. Ajouter uniquement la règle `vzdump` pour recevoir les succès et les échecs. La capture officielle montre également des filtres d’horaire et de sévérité propres à son exemple.
 
@@ -45,7 +45,7 @@ Enregistrer. Ajouter uniquement la règle `vzdump` pour recevoir les succès et 
 
 ## 3. Tester avec une sauvegarde réelle
 
-1. Ouvrir **Datacenter → Backup**, sélectionner la tâche du P15, puis cliquer sur **Edit → Notifications**.
+1. Ouvrir **Datacenter -> Backup**, sélectionner la tâche du P15, puis cliquer sur **Edit -> Notifications**.
 2. Régler **Notification Mode** sur **Notification System** et enregistrer.
 3. Sélectionner la tâche, cliquer sur **Run now** et attendre **TASK OK**.
 4. Vérifier la réception de l’e-mail de sauvegarde. Comparer son résultat au journal affiché dans **Tasks**.
@@ -60,7 +60,7 @@ Enregistrer. Ajouter uniquement la règle `vzdump` pour recevoir les succès et 
 | Le test arrive, mais aucun e-mail après la sauvegarde | Vérifier **Notification System**, la règle `vzdump` et la cible sélectionnée dans **Targets to Notify**. |
 | Une sauvegarde génère plusieurs messages              | Vérifier si plusieurs matchers envoient le même événement vers des cibles différentes.                   |
 
-Pour vérifier la connexion STARTTLS depuis **Node → Shell** dans l’exemple Gmail, exécuter ce bloc.
+Pour vérifier la connexion STARTTLS depuis **Node -> Shell** dans l’exemple Gmail, exécuter ce bloc.
 
 ```bash
 getent ahosts smtp.gmail.com &&
