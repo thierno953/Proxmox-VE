@@ -162,4 +162,9 @@ extension_racine_lvm() {
 extension_racine_lvm
 ```
 
+## 4. Le résultat
+
+- Sous Windows `Get-Volume -DriveLetter C`.
+- Sous Ubuntu `df -hT /`
+
 [Manuel qm de Proxmox VE](https://pve.proxmox.com/pve-docs/qm.1.html) · [Microsoft Learn – Extend a volume](https://learn.microsoft.com/en-us/windows-server/storage/disk-management/extend-a-basic-volume) · [Manuel growpart](https://manpages.ubuntu.com/manpages/noble/en/man1/growpart.1.html) · [Captures WunderTech](https://www.wundertech.net/how-to-increase-vm-disk-size-in-proxmox/)

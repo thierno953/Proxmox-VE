@@ -1,4 +1,4 @@
-# Proxmox VE - P9 · Mount OneDrive as Cloud Storage
+# Proxmox VE – P9 · Mount OneDrive as Cloud Storage
 
 Configuration de Microsoft OneDrive avec rclone sur Proxmox VE. Le montage temporaire en lecture seule permet de consulter les fichiers. Les sauvegardes de VM terminées sont transférées vers OneDrive avec `rclone copyto`.
 
