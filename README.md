@@ -1,13 +1,5 @@
 # Proxmox VE Lab · P01–P29
 
-Série de guides en français pour installer, administrer et dépanner Proxmox VE. Les libellés de l’interface restent en anglais.
-
-## Parcours conseillé
-
-- **Premier nœud** - P01 à P05 pour installer Proxmox et créer les VM. En virtualisation imbriquée, monter directement l’ISO pour le P02.
-- **Réseau et sauvegarde** - P20, lab pfSense, P21, puis P15 pour vérifier une restauration.
-- **Cluster et résilience** - P12 avant P13 et P26. Le P27 établit le lab Ceph à trois nœuds utilisé dans P28 et P29.
-
 ## Index des guides
 
 ### Installation et machines virtuelles
