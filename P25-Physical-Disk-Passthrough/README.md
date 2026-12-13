@@ -88,6 +88,5 @@ Vérifier que le disque apparaît avec la capacité attendue. Si le disque conti
 
 - L’option `backup=0` exclut ce disque de la sauvegarde VZDump. Sauvegarder ses données séparément depuis l’OS invité. La VM dépend de ce disque sur ce nœud.
 - Pour détacher le disque, fermer les applications qui l’utilisent, arrêter la VM et vérifier qu’elle est **Stopped**. Dans **Hardware**, sélectionner **Hard Disk (sata1) -> Detach**. Vérifier que le disque n’est plus attaché avant de le retirer physiquement. Si une entrée **Unused Disk** reste visible, la laisser en place pendant la vérification.
-- Pour le portfolio, capturer la ligne **sata1** dans Proxmox et la capacité reconnue dans l’OS invité. Masquer le numéro de série si la capture est publique.
 
 [Documentation Proxmox sur les disques physiques](<https://pve.proxmox.com/wiki/Passthrough_Physical_Disk_to_Virtual_Machine_(VM)>) · [Manuel qm](https://pve.proxmox.com/pve-docs/qm.1.html) · [Capture officielle Proxmox](https://github.com/proxmox/pve-docs/blob/master/images/screenshot/gui-cloudinit-hardware.png)
